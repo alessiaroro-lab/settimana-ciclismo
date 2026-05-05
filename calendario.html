@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario — La Settimana del Ciclismo</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+.page-hero{padding:8rem 0 3rem}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:2rem 0}
+.filter-btn{background:transparent;border:.5px solid var(--border);color:var(--gr);font-family:var(--font-body);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .15s}
+.filter-btn:hover,.filter-btn.active{border-color:var(--border-y);color:var(--y);background:rgba(245,200,0,.07)}
+.day-block{margin-bottom:3rem}
+.day-label{font-family:var(--font-display);font-size:1.8rem;color:var(--wh);border-bottom:.5px solid var(--border);padding-bottom:.75rem;margin-bottom:1.25rem}
+.day-label span{color:var(--y)}
+.ev-row{display:flex;gap:1.5rem;background:rgba(28,16,64,.85);border:.5px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:.75rem;transition:border-color .2s}
+.ev-row:hover{border-color:var(--border-y)}
+.ev-time{font-family:var(--font-display);font-size:1.6rem;color:var(--y);min-width:60px;line-height:1}
+.ev-body{flex:1}
+.ev-title{font-size:16px;font-weight:500;color:var(--wh);margin-bottom:.4rem}
+.ev-desc{font-size:13px;color:var(--gr);line-height:1.6;margin-bottom:.6rem}
+.ev-meta{display:flex;gap:1rem;flex-wrap:wrap;font-size:11px;color:var(--gr)}
+.ev-meta span{display:flex;align-items:center;gap:4px}
+.ev-badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:.5px solid;background:rgba(0,0,0,.2);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="bg-road" id="bgRoad"></div>
+<div class="site-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Ciclismo<span>Cesio</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="mappa.html">Percorsi</a></li>
+      <li><a href="chi-siamo.html">Chi siamo</a></li>
+      <li><a href="links.html">Link</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="section-eyebrow">23 – 31 Agosto 2025</div>
+    <div class="section-title">Calendario <em>completo</em></div>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-tipo="tutti">Tutti</button>
+    <button class="filter-btn" data-tipo="gara">Gare</button>
+    <button class="filter-btn" data-tipo="ciclostorica">Ciclostorica</button>
+    <button class="filter-btn" data-tipo="cultura">Cultura</button>
+    <button class="filter-btn" data-tipo="sport">Sport</button>
+    <button class="filter-btn" data-tipo="museo">Museo</button>
+  </div>
+
+  <div id="calendarBody"><p style="color:var(--gr);font-size:14px;padding:2rem 0">Caricamento...</p></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col"><h4>La Settimana del Ciclismo</h4><p>Cesiomaggiore (BL) · 23–31 Agosto 2025</p></div>
+      <div class="footer-col"><h4>Pagine</h4><a href="index.html">Home</a><a href="archivio.html">Archivio</a><a href="mappa.html">Percorsi</a></div>
+      <div class="footer-col"><h4>Social</h4><a href="https://www.instagram.com/lasettimanadelciclismo2025/" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61571630854454" target="_blank">Facebook</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 La Settimana del Ciclismo · Cesiomaggiore BL</span></div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+<script>
+const tc={gara:'#ff8870',ciclostorica:'#F5C800',cultura:'#c8a0ff',sport:'#7de8a0',museo:'#80d0ff'};
+const tl={gara:'Gara',ciclostorica:'Ciclostorica',cultura:'Cultura',sport:'Sport',museo:'Museo'};
+let allEvents=[];
+
+function renderCalendar(tipo){
+  const body=document.getElementById('calendarBody');
+  const filtered=tipo==='tutti'?allEvents:allEvents.filter(e=>e.tipo===tipo);
+  const byDay={};
+  filtered.forEach(ev=>{
+    if(!byDay[ev.data]) byDay[ev.data]=[];
+    byDay[ev.data].push(ev);
+  });
+  if(Object.keys(byDay).length===0){body.innerHTML='<p style="color:var(--gr);padding:2rem 0;font-size:14px">Nessun evento per questa categoria.</p>';return;}
+  body.innerHTML='';
+  Object.keys(byDay).sort().forEach(date=>{
+    const evs=byDay[date];
+    const block=document.createElement('div');
+    block.className='day-block';
+    block.innerHTML=`<div class="day-label"><span>${evs[0].giorno}</span></div>`;
+    evs.forEach(ev=>{
+      block.innerHTML+=`<div class="ev-row" id="${ev.id}">
+        <div class="ev-time">${ev.orario}</div>
+        <div class="ev-body">
+          <div class="ev-title">${ev.titolo}</div>
+          <div class="ev-desc">${ev.descrizione}</div>
+          <div class="ev-meta">
+            <span><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1C5.24 1 3 3.24 3 6c0 4 5 9 5 9s5-5 5-9c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>${ev.luogo}</span>
+            <span>Ingresso: ${ev.ingresso}</span>
+            <span class="ev-badge" style="color:${tc[ev.tipo]||'#ccc'};border-color:${tc[ev.tipo]||'#ccc'}">${tl[ev.tipo]||ev.tipo}</span>
+          </div>
+        </div></div>`;
+    });
+    body.appendChild(block);
+  });
+  const hash=window.location.hash.slice(1);
+  if(hash){const el=document.getElementById(hash);if(el){setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),100);el.style.borderColor='var(--y)';}}
+}
+
+document.addEventListener('DOMContentLoaded',async()=>{
+  const data=await loadData('_data/eventi.json');
+  if(!data) return;
+  allEvents=data.eventi;
+  renderCalendar('tutti');
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCalendar(btn.dataset.tipo);
+    });
+  });
+});
+</script>
+</body>
+</html>

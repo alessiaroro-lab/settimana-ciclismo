@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percorsi — La Settimana del Ciclismo</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+.page-hero{padding:8rem 0 3rem}
+.map-container{border-radius:12px;overflow:hidden;border:.5px solid var(--border-y);margin-bottom:2rem}
+#map{height:480px;width:100%}
+.leaflet-container{background:#1c1040}
+.routes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:2rem}
+.route-card{background:rgba(28,16,64,.85);border:.5px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;cursor:pointer;transition:border-color .2s}
+.route-card:hover,.route-card.active{border-color:var(--border-y)}
+.route-dist{font-family:var(--font-display);font-size:2.5rem;color:var(--y);line-height:1}
+.route-name{font-size:15px;font-weight:500;color:var(--wh);margin:.4rem 0}
+.route-info{font-size:12px;color:var(--gr);line-height:1.6}
+.luoghi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:2rem}
+.luogo-card{background:rgba(28,16,64,.7);border:.5px solid var(--border);border-radius:8px;padding:1rem 1.25rem}
+.luogo-name{font-size:14px;font-weight:500;color:var(--wh);margin-bottom:.3rem}
+.luogo-desc{font-size:12px;color:var(--gr);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="bg-road" id="bgRoad"></div>
+<div class="site-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Ciclismo<span>Cesio</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="mappa.html">Percorsi</a></li>
+      <li><a href="chi-siamo.html">Chi siamo</a></li>
+      <li><a href="links.html">Link</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="section-eyebrow">Valbelluna · Dolomiti Bellunesi</div>
+    <div class="section-title">Percorsi & <em>Luoghi</em></div>
+  </div>
+
+  <div class="map-container">
+    <div id="map"></div>
+  </div>
+
+  <div class="section-eyebrow" style="margin-bottom:.5rem">Percorsi Sanvido Classic</div>
+  <div class="routes-grid">
+    <div class="route-card" id="r47">
+      <div class="route-dist">47<span style="font-size:1.2rem"> km</span></div>
+      <div class="route-name">Percorso corto</div>
+      <div class="route-info">Certificato medico non agonistico.<br>Cesiomaggiore → Pedavena → Feltre → rientro.<br>Difficoltà: media</div>
+    </div>
+    <div class="route-card" id="r66">
+      <div class="route-dist">66<span style="font-size:1.2rem"> km</span></div>
+      <div class="route-name">Percorso lungo</div>
+      <div class="route-info">Certificato medico agonistico.<br>Cesiomaggiore → Pedavena → Fonzaso → Seren del Grappa → rientro.<br>Difficoltà: impegnativa</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-eyebrow" style="margin-bottom:.5rem">Luoghi tappa</div>
+  <div class="luoghi-grid" id="luoghiGrid"></div>
+
+  <footer class="footer" style="margin-top:3rem">
+    <div class="footer-inner">
+      <div class="footer-col"><h4>La Settimana del Ciclismo</h4><p>Cesiomaggiore (BL) · 23–31 Agosto 2025</p></div>
+      <div class="footer-col"><h4>Pagine</h4><a href="index.html">Home</a><a href="calendario.html">Calendario</a><a href="archivio.html">Archivio</a></div>
+      <div class="footer-col"><h4>Social</h4><a href="https://www.instagram.com/lasettimanadelciclismo2025/" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61571630854454" target="_blank">Facebook</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 La Settimana del Ciclismo · Cesiomaggiore BL</span></div>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const luoghi=[
+  {nome:"Cesiomaggiore",lat:46.0580,lon:11.9870,desc:"Partenza e arrivo. Il paese del ciclismo, con museo e vie dedicate ai campioni.",tipo:"partenza"},
+  {nome:"Pedavena",lat:46.0350,lon:11.9730,desc:"Ristoro ufficiale alla storica Birreria di Pedavena.",tipo:"ristoro"},
+  {nome:"Feltre",lat:46.0230,lon:11.9070,desc:"Città medievale, tappa del percorso corto.",tipo:"tappa"},
+  {nome:"Fonzaso",lat:46.0050,lon:11.8710,desc:"Tappa del percorso lungo.",tipo:"tappa"},
+  {nome:"Seren del Grappa",lat:45.9680,lon:11.8960,desc:"Tappa panoramica ai piedi del Grappa — solo percorso lungo.",tipo:"tappa"},
+  {nome:"Museo Toni Bevilacqua",lat:46.0580,lon:11.9880,desc:"Via Grei 6, Cesiomaggiore. Visita guidata durante la settimana.",tipo:"museo"}
+];
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const map=L.map('map',{zoomControl:true,scrollWheelZoom:false}).setView([46.035,11.93],12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB',maxZoom:18}).addTo(map);
+
+  const iconColor={partenza:'#F5C800',ristoro:'#7de8a0',tappa:'#c8a0ff',museo:'#80d0ff'};
+  luoghi.forEach(l=>{
+    const ic=L.divIcon({html:`<div style="width:12px;height:12px;border-radius:50%;background:${iconColor[l.tipo]||'#fff'};border:2px solid rgba(255,255,255,.4)"></div>`,className:'',iconSize:[12,12]});
+    L.marker([l.lat,l.lon],{icon:ic}).addTo(map)
+      .bindPopup(`<strong style="color:#F5C800">${l.nome}</strong><br><span style="font-size:12px;color:#ccc">${l.desc}</span>`,{className:'dark-popup'});
+  });
+
+  const grid=document.getElementById('luoghiGrid');
+  luoghi.forEach(l=>{
+    grid.innerHTML+=`<div class="luogo-card">
+      <div class="luogo-name" style="color:${iconColor[l.tipo]||'#fff'}">${l.nome}</div>
+      <div class="luogo-desc">${l.desc}</div>
+    </div>`;
+  });
+});
+</script>
+<style>
+.dark-popup .leaflet-popup-content-wrapper{background:#1c1040;color:#F0EEFF;border:.5px solid rgba(245,200,0,.3);border-radius:8px;box-shadow:none}
+.dark-popup .leaflet-popup-tip{background:#1c1040}
+</style>
+</body>
+</html>

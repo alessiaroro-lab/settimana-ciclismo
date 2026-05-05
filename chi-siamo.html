@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi siamo — La Settimana del Ciclismo</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+.page-hero{padding:8rem 0 3rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin:3rem 0}
+.about-text p{font-size:15px;color:var(--gr);line-height:1.8;margin-bottom:1rem}
+.orgs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+.org-card{background:rgba(28,16,64,.85);border:.5px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;text-decoration:none;display:block;transition:border-color .2s}
+.org-card:hover{border-color:var(--border-y)}
+.org-tipo{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--y);margin-bottom:.4rem}
+.org-nome{font-size:15px;font-weight:500;color:var(--wh);margin-bottom:.4rem}
+.org-desc{font-size:12px;color:var(--gr);line-height:1.5}
+.contact-box{background:rgba(28,16,64,.7);border:.5px solid var(--border-y);border-radius:12px;padding:2rem;margin:3rem 0}
+.contact-box h3{font-family:var(--font-display);font-size:1.8rem;color:var(--wh);margin-bottom:1rem}
+.contact-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg-road" id="bgRoad"></div>
+<div class="site-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Ciclismo<span>Cesio</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="mappa.html">Percorsi</a></li>
+      <li><a href="chi-siamo.html">Chi siamo</a></li>
+      <li><a href="links.html">Link</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="section-eyebrow">Il paese del ciclismo</div>
+    <div class="section-title">Chi <em>siamo</em></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>La Settimana del Ciclismo di Cesiomaggiore è un evento che unisce sport, cultura e territorio nelle Dolomiti bellunesi. Cesiomaggiore è un paese unico al mondo: le sue vie portano i nomi dei più grandi campioni del ciclismo — da Coppi a Bartali, da Bottecchia a Pantani.</p>
+      <p>Nata dalla sinergia tra il Comune di Cesiomaggiore, il Museo Storico della Bicicletta "Toni Bevilacqua", l'U.C. Foen Mictu e la Sanvido Classic, la manifestazione propone ogni anno un calendario ricco di gare, eventi culturali e momenti di aggregazione per tutte le età.</p>
+      <p>Il Museo Storico della Bicicletta, fondato da Sergio Sanvido (1928–2015), è uno dei più completi d'Europa: dal celerifero del 1791 alle biciclette di Coppi, Bartali e Pantani, racconta due secoli di storia attraverso le due ruote.</p>
+    </div>
+    <div>
+      <div class="card" style="padding:2rem">
+        <div class="section-eyebrow" style="margin-bottom:1rem">In numeri</div>
+        <div style="display:flex;flex-direction:column;gap:1.25rem">
+          <div><span style="font-family:var(--font-display);font-size:2.5rem;color:var(--y)">1791</span><br><span style="font-size:12px;color:var(--gr)">Anno del pezzo più antico al museo</span></div>
+          <div><span style="font-family:var(--font-display);font-size:2.5rem;color:var(--y)">1997</span><br><span style="font-size:12px;color:var(--gr)">Fondazione del Museo Toni Bevilacqua</span></div>
+          <div><span style="font-family:var(--font-display);font-size:2.5rem;color:var(--y)">1959</span><br><span style="font-size:12px;color:var(--gr)">Fondazione U.C. Foen Mictu</span></div>
+          <div><span style="font-family:var(--font-display);font-size:2.5rem;color:var(--y)">2023</span><br><span style="font-size:12px;color:var(--gr)">Prima edizione della Settimana del Ciclismo</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-eyebrow" style="margin-bottom:.5rem">Chi organizza</div>
+  <div class="section-title" style="font-size:2rem">Organizzatori & <em>Partner</em></div>
+  <div class="orgs-grid" id="orgsGrid"></div>
+
+  <div class="contact-box">
+    <h3>Contatti & <em style="color:var(--y)">Social</em></h3>
+    <p style="color:var(--gr);font-size:14px">Per informazioni sull'evento, iscrizioni e collaborazioni.</p>
+    <div class="contact-links">
+      <a href="https://www.instagram.com/lasettimanadelciclismo2025/" target="_blank" class="btn btn-outline">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61571630854454" target="_blank" class="btn btn-outline">Facebook</a>
+      <a href="https://whatsapp.com/channel/0029VaIPBBj5Ui2TGrCx3O2V" target="_blank" class="btn btn-primary">WhatsApp</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col"><h4>La Settimana del Ciclismo</h4><p>Cesiomaggiore (BL) · Il paese del ciclismo</p></div>
+      <div class="footer-col"><h4>Pagine</h4><a href="index.html">Home</a><a href="calendario.html">Calendario</a><a href="archivio.html">Archivio</a></div>
+      <div class="footer-col"><h4>Social</h4><a href="https://www.instagram.com/lasettimanadelciclismo2025/" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61571630854454" target="_blank">Facebook</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 La Settimana del Ciclismo · Cesiomaggiore BL</span></div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+<script>
+const orgDesc={
+  'Comune di Cesiomaggiore':'Ente promotore e organizzatore principale dell\'evento.',
+  'U.C. Foen Mictu':'Scuola di avviamento al ciclismo dal 1959. Organizza le gare agonistiche.',
+  'Museo Toni Bevilacqua':'Uno dei musei della bicicletta più completi d\'Europa. Visite guidate durante la settimana.',
+  'Sanvido Classic':'Organizza la ciclostorica dedicata a Sergio Sanvido.',
+  'Comitato Festa della Patata':'Collabora all\'organizzazione e alla logistica dell\'evento.'
+};
+document.addEventListener('DOMContentLoaded',async()=>{
+  const data=await loadData('_data/eventi.json');
+  if(!data) return;
+  const grid=document.getElementById('orgsGrid');
+  data.partner.forEach(p=>{
+    const inner=`<div class="org-tipo">${p.tipo}</div><div class="org-nome">${p.nome}</div><div class="org-desc">${orgDesc[p.nome]||''}</div>`;
+    grid.innerHTML+=p.url
+      ?`<a href="${p.url}" target="_blank" class="org-card">${inner}</a>`
+      :`<div class="org-card">${inner}</div>`;
+  });
+});
+</script>
+</body>
+</html>

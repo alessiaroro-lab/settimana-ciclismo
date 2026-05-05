@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivio edizioni — La Settimana del Ciclismo</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+.page-hero{padding:8rem 0 3rem}
+.edition-block{margin-bottom:4rem;border:.5px solid var(--border);border-radius:12px;overflow:hidden}
+.edition-header{background:rgba(28,16,64,.9);padding:2rem;border-bottom:.5px solid var(--border);display:flex;align-items:center;gap:2rem}
+.edition-year{font-family:var(--font-display);font-size:4rem;color:var(--y);line-height:1;flex-shrink:0}
+.edition-info h2{font-family:var(--font-display);font-size:1.8rem;color:var(--wh);margin-bottom:.4rem}
+.edition-info p{font-size:13px;color:var(--gr);line-height:1.6}
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.article-card{background:rgba(18,8,46,.95);padding:1.5rem;cursor:pointer;transition:background .2s}
+.article-card:hover{background:rgba(28,16,64,.95)}
+.article-tag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--y);margin-bottom:.5rem}
+.article-title{font-size:15px;font-weight:500;color:var(--wh);margin-bottom:.5rem;line-height:1.4}
+.article-date{font-size:11px;color:var(--gr)}
+.article-text{font-size:13px;color:var(--gr);line-height:1.7;margin-top:.75rem;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.article-card.open .article-text{max-height:400px}
+.article-card.open .article-toggle{color:var(--y)}
+.article-toggle{font-size:11px;color:var(--gr);margin-top:.75rem;display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<div class="bg-road" id="bgRoad"></div>
+<div class="site-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Ciclismo<span>Cesio</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="mappa.html">Percorsi</a></li>
+      <li><a href="chi-siamo.html">Chi siamo</a></li>
+      <li><a href="links.html">Link</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="section-eyebrow">La storia dell'evento</div>
+    <div class="section-title">Archivio <em>edizioni</em></div>
+  </div>
+
+  <div id="archivioBody"><p style="color:var(--gr);font-size:14px;padding:2rem 0">Caricamento...</p></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col"><h4>La Settimana del Ciclismo</h4><p>Cesiomaggiore (BL) · Il paese del ciclismo</p></div>
+      <div class="footer-col"><h4>Pagine</h4><a href="index.html">Home</a><a href="calendario.html">Calendario</a><a href="mappa.html">Percorsi</a></div>
+      <div class="footer-col"><h4>Social</h4><a href="https://www.instagram.com/lasettimanadelciclismo2025/" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61571630854454" target="_blank">Facebook</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 La Settimana del Ciclismo · Cesiomaggiore BL</span></div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',async()=>{
+  const data=await loadData('_data/eventi.json');
+  if(!data) return;
+  const body=document.getElementById('archivioBody');
+  body.innerHTML='';
+  [...data.edizioni_passate].sort((a,b)=>b.anno-a.anno).forEach(ed=>{
+    const block=document.createElement('div');
+    block.className='edition-block fade-up';
+    let arts='';
+    (ed.articoli||[]).forEach((a,i)=>{
+      const d=new Date(a.data).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+      arts+=`<div class="article-card" onclick="this.classList.toggle('open')">
+        <div class="article-tag">${a.tipo||'articolo'}</div>
+        <div class="article-title">${a.titolo}</div>
+        <div class="article-date">${d}</div>
+        <div class="article-text">${a.testo}</div>
+        <div class="article-toggle">Leggi ▾</div>
+      </div>`;
+    });
+    block.innerHTML=`<div class="edition-header">
+      <div class="edition-year">${ed.anno}</div>
+      <div class="edition-info">
+        <h2>${ed.titolo}</h2>
+        <p>${ed.highlight||''}</p>
+      </div>
+    </div>
+    <div class="articles-grid">${arts||'<p style="padding:1.5rem;color:var(--gr);font-size:13px">Nessun articolo disponibile.</p>'}</div>`;
+    body.appendChild(block);
+  });
+});
+</script>
+</body>
+</html>

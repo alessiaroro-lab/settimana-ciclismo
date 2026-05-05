@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Settimana del Ciclismo — Cesiomaggiore</title>
+<meta name="description" content="L'evento ciclistico di Cesiomaggiore — gare, cultura, storia e Dolomiti.">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 0 3rem}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:1.5rem}
+.hero-tag::before{content:'';display:block;width:24px;height:1px;background:var(--y)}
+.hero h1{font-family:var(--font-display);font-size:clamp(4rem,10vw,8rem);line-height:.85;color:var(--wh);margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;color:var(--y);display:block}
+.hero-desc{font-size:16px;color:var(--gr);max-width:520px;line-height:1.7;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.countdown{display:flex;gap:1rem;margin-bottom:4rem}
+.cd-unit{display:flex;flex-direction:column;align-items:center;background:rgba(28,16,64,.8);border:.5px solid var(--border-y);border-radius:8px;padding:.75rem 1.25rem;min-width:70px}
+.cd-num{font-family:var(--font-display);font-size:2.2rem;color:var(--y);line-height:1}
+.cd-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gr);margin-top:4px}
+.hero-scroll{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gr);display:flex;align-items:center;gap:10px}
+.hero-scroll::after{content:'';display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--gr),transparent)}
+.section{padding:5rem 0}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:2rem}
+.event-card{background:rgba(28,16,64,.85);border:.5px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;text-decoration:none;display:block;transition:border-color .2s,transform .2s}
+.event-card:hover{border-color:var(--border-y);transform:translateY(-3px)}
+.event-card-date{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--y);margin-bottom:.5rem}
+.event-card-title{font-family:var(--font-display);font-size:1.4rem;color:var(--wh);line-height:1.1;margin-bottom:.5rem}
+.event-card-meta{font-size:12px;color:var(--gr);display:flex;align-items:center;gap:6px;margin-top:.75rem}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:.5px solid var(--border);border-radius:10px;overflow:hidden;margin:4rem 0}
+.stat-item{background:rgba(28,16,64,.85);padding:2rem 1.5rem;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:3rem;color:var(--y);line-height:1;display:block}
+.stat-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gr);margin-top:6px}
+.partners-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.partner-pill{background:rgba(28,16,64,.7);border:.5px solid var(--border);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--gr);text-decoration:none;transition:border-color .15s,color .15s}
+.partner-pill:hover{border-color:var(--border-y);color:var(--wh)}
+@media(max-width:600px){.stats-strip{grid-template-columns:1fr 1fr}.countdown{gap:.5rem}.cd-unit{min-width:58px;padding:.6rem .8rem}.cd-num{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="bg-road" id="bgRoad"></div>
+<div class="site-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Ciclismo<span>Cesio</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calendario.html">Calendario</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="mappa.html">Percorsi</a></li>
+      <li><a href="chi-siamo.html">Chi siamo</a></li>
+      <li><a href="links.html">Link</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tag">Cesiomaggiore · Belluno · Dolomiti</div>
+    <h1 class="fade-up">La Settimana<br><em>del Ciclismo</em></h1>
+    <p class="hero-desc fade-up-2">Il paese del ciclismo ti aspetta. Gare, ciclostorica, museo, cultura e le Dolomiti bellunesi come sfondo. Un'intera settimana dedicata alle due ruote.</p>
+    <div class="hero-actions fade-up-3">
+      <a href="calendario.html" class="btn btn-primary">Vedi il programma</a>
+      <a href="mappa.html" class="btn btn-outline">Percorsi</a>
+    </div>
+    <div class="countdown fade-up-4" id="countdown"></div>
+    <div class="hero-scroll">23 – 31 Agosto 2025</div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">Giorni di eventi</span></div>
+    <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Edizioni</span></div>
+    <div class="stat-item"><span class="stat-num">66</span><span class="stat-label">km ciclostorica</span></div>
+    <div class="stat-item"><span class="stat-num">1</span><span class="stat-label">Museo unico al mondo</span></div>
+  </div>
+
+  <section class="section">
+    <div class="section-eyebrow">Programma 2025</div>
+    <div class="section-title">In <em>evidenza</em></div>
+    <div class="events-grid" id="eventsGrid"><p style="color:var(--gr);font-size:14px">Caricamento...</p></div>
+    <div style="text-align:center;margin-top:2.5rem"><a href="calendario.html" class="btn btn-outline">Tutti gli eventi →</a></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-eyebrow">Con il supporto di</div>
+    <div class="section-title" style="font-size:2rem">Partner & <em>Organizzatori</em></div>
+    <div class="partners-row" id="partnersRow"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col"><h4>La Settimana del Ciclismo</h4><p>Cesiomaggiore (BL) · Il paese del ciclismo</p><p>23 – 31 Agosto 2025</p></div>
+      <div class="footer-col"><h4>Pagine</h4><a href="calendario.html">Calendario eventi</a><a href="archivio.html">Archivio edizioni</a><a href="mappa.html">Mappa percorsi</a><a href="chi-siamo.html">Chi siamo</a></div>
+      <div class="footer-col"><h4>Social</h4><a href="https://www.instagram.com/lasettimanadelciclismo2025/" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61571630854454" target="_blank">Facebook</a><a href="https://whatsapp.com/channel/0029VaIPBBj5Ui2TGrCx3O2V" target="_blank">WhatsApp</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 La Settimana del Ciclismo · Cesiomaggiore BL</span><a href="links.html" style="color:var(--gr);text-decoration:none">Tutti i link →</a></div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  initCountdown('2025-08-23T08:00:00');
+  const data = await loadData('_data/eventi.json');
+  if (!data) return;
+  const tc={gara:'#ff8870',ciclostorica:'#F5C800',cultura:'#c8a0ff',sport:'#7de8a0',museo:'#80d0ff'};
+  const tl={gara:'Gara',ciclostorica:'Ciclostorica',cultura:'Cultura',sport:'Sport',museo:'Museo'};
+  const grid=document.getElementById('eventsGrid');
+  grid.innerHTML='';
+  data.eventi.slice(0,6).forEach(ev=>{
+    grid.innerHTML+=`<a href="calendario.html#${ev.id}" class="event-card">
+      <div class="event-card-date">${ev.giorno}</div>
+      <div class="event-card-title">${ev.titolo}</div>
+      <span style="display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:.5px solid;color:${tc[ev.tipo]||'#ccc'};border-color:${tc[ev.tipo]||'#ccc'};background:rgba(0,0,0,.2);margin-bottom:.5rem">${tl[ev.tipo]||ev.tipo}</span>
+      <div class="event-card-meta">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1C5.24 1 3 3.24 3 6c0 4 5 9 5 9s5-5 5-9c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        ${ev.luogo}<span style="margin-left:auto;color:var(--y)">${ev.orario}</span>
+      </div></a>`;
+  });
+  const pr=document.getElementById('partnersRow');
+  data.partner.forEach(p=>{
+    pr.innerHTML+=p.url?`<a href="${p.url}" target="_blank" class="partner-pill">${p.nome}</a>`:`<span class="partner-pill">${p.nome}</span>`;
+  });
+});
+</script>
+</body>
+</html>
